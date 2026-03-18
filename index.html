@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Result Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Student Result Management System</h1>
+  <p>JavaScript ES6 Minor Project &nbsp;|&nbsp; TMSL ECS</p>
+</header>
+
+<div class="container">
+
+  <!-- Summary Cards -->
+  <div class="summary-boxes">
+    <div class="summary-box">
+      <div class="num" id="totalStudents">0</div>
+      <div class="label">Total Students</div>
+    </div>
+    <div class="summary-box">
+      <div class="num" id="totalPassed">0</div>
+      <div class="label">Passed</div>
+    </div>
+    <div class="summary-box">
+      <div class="num" id="totalFailed">0</div>
+      <div class="label">Failed</div>
+    </div>
+    <div class="summary-box">
+      <div class="num" id="classAvg">0%</div>
+      <div class="label">Class Average</div>
+    </div>
+  </div>
+
+  <!-- Add Student Form -->
+  <div class="card">
+    <h2>Add Student Record</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="e.g. Rahul Das" />
+      </div>
+      <div class="form-group">
+        <label for="rollNo">Roll Number</label>
+        <input type="text" id="rollNo" placeholder="e.g. 101" />
+      </div>
+      <div class="form-group">
+        <label for="math">Mathematics (out of 100)</label>
+        <input type="number" id="math" placeholder="0 - 100" min="0" max="100" />
+      </div>
+      <div class="form-group">
+        <label for="science">Science (out of 100)</label>
+        <input type="number" id="science" placeholder="0 - 100" min="0" max="100" />
+      </div>
+      <div class="form-group">
+        <label for="english">English (out of 100)</label>
+        <input type="number" id="english" placeholder="0 - 100" min="0" max="100" />
+      </div>
+      <div class="form-group">
+        <label for="computer">Computer (out of 100)</label>
+        <input type="number" id="computer" placeholder="0 - 100" min="0" max="100" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="addStudent()">Add Student</button>
+      <button class="btn-secondary" onclick="clearForm()">Clear</button>
+    </div>
+    <div class="msg" id="formMsg"></div>
+  </div>
+
+  <!-- Student Records Table -->
+  <div class="card">
+    <h2>Student Records</h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by name or roll number..." oninput="searchStudents()" />
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll No.</th>
+            <th>Name</th>
+            <th>Math</th>
+            <th>Science</th>
+            <th>English</th>
+            <th>Computer</th>
+            <th>Total</th>
+            <th>Percentage</th>
+            <th>Grade</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable">
+          <tr><td colspan="10" class="no-data">No records found.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2025 Student Result Management System &mdash; TMSL ECS Minor Project
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
